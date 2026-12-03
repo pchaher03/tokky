@@ -1,0 +1,5 @@
+# https://github.com/pchaher03/context-generate
+
+.context/
+.contextignore
+.contextconfig.yaml

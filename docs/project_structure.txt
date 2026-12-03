@@ -1,0 +1,32 @@
+tokky/
+├── .github/
+│   └── workflows/
+│       └── release.yml              # Automated Linux, macOS, and Windows builds via GoReleaser
+├── cmd/
+│   └── tokky/
+│       └── main.go                  # CLI entrypoint, flags (--max-tokens, --mode, --task, --focus), and stats subcommand
+├── internal/
+│   ├── config/
+│   │   └── loader.go                # Parses optional .tokky.yaml and merges CLI flag overrides
+│   ├── parser/
+│   │   └── xml.go                   # Streaming XML/CDATA parser for <project_context> snapshots
+│   ├── analyzer/
+│   │   ├── tokenizer.go             # Fast token estimation & model-specific token ratio helpers
+│   │   └── ranker.go                # Scores files by --focus matches, priority order, and signal density
+│   ├── compressor/
+│   │   ├── compact.go               # Strips non-doc comments and collapses redundant whitespace
+│   │   └── skeleton.go              # Extracts function/class/type signatures for supporting files
+│   ├── optimizer/
+│   │   └── budget.go                # Enforces --max-tokens ceiling using full/compact/skeleton waterfall
+│   └── prompt/
+│       ├── templates.go             # Task-specific prompt wrappers (raw, bugfix, review, feature, refactor)
+│       └── renderer.go              # Assembles final Markdown/XML prompt and writes to stdout/file/clipboard
+├── docs/
+│   ├── project_vision.md            # Problem statement, differentiators, FR/NFR specs, and roadmap
+│   └── project_structure.txt        # Canonical repository architecture reference
+├── .gitignore
+├── .goreleaser.yaml
+├── go.mod
+├── go.sum
+├── LICENSE                          # MIT License
+└── README.md
